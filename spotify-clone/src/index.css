@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+::-webkit-scrollbar {
+    display: none;
+    
+}
+
+.animate-spin-slow {
+  animation: spin-slow 10s linear infinite;
+}
+
+/* khung đĩa - viền, bóng, và texture giả (nếu cần) */
+.cd-wrapper {
+  display: inline-block;
+  border-radius: 9999px; /* fully round */
+  padding: 12px; /* tạo vành */
+  background: linear-gradient(180deg, #2b2f36, #0f1720); /* vành tối */
+  box-shadow: 0 8px 30px rgba(0,0,0,0.6), inset 0 2px 6px rgba(255,255,255,0.03);
+}
+
+/* phần giữa đĩa (label) */
+.cd-inner {
+  border-radius: 9999px;
+  overflow: hidden;
+  position: relative;
+}
+
+/* lớp cho hiệu ứng ánh sáng mỏng trên đĩa */
+.cd-reflection {
+  pointer-events:none;
+  position:absolute;
+  inset:0;
+  background: radial-gradient(ellipse at top left, rgba(255,255,255,0.06), transparent 25%);
+  mix-blend-mode: overlay;
+}
+
+/* progress bar basic if you want custom styling */
+.player-progress {
+  height: 8px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 9999px;
+  position: relative;
+  cursor: pointer;
+}
+.player-progress > .player-progress-filled {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, rgba(255,255,255,0.9), rgba(255,255,255,0.6));
+  border-radius: 9999px;
+}
+
